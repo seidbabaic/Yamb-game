@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yamb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="mainMenuScreen" class="screen active">
+  <div class="main-menu-content">
+    <img class="menu-logo" src="logo.png" alt="Yamb logo">
+
+    <div class="menu-layout">
+      
+      <div class="menu-box">
+        <div class="menu-controls">
+          <button class="btn btn-ghost mode-btn active" id="modeSingleBtn" type="button">SINGLEPLAYER</button>
+          <button class="btn btn-ghost mode-btn" id="modeMultiBtn" type="button">MULTIPLAYER</button>
+        </div>
+
+        <div class="player-inputs">
+          <div class="input-group">
+            <label class="neon-text">PLAYER 1 ID</label>
+            <input type="text" id="p1Name" class="modal-input" placeholder="Unesi ime (P1)" maxlength="15">
+          </div>
+          
+          <div class="input-group" id="p2InputGroup" style="display: none;">
+            <label class="neon-text" style="color: var(--neon-pink);">PLAYER 2 ID</label>
+            <input type="text" id="p2Name" class="modal-input" placeholder="Unesi ime (P2)" maxlength="15">
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="startGameBtn" type="button" style="width: 100%; padding: 14px;">START</button>
+      </div>
+
+      <div class="leaderboard-box">
+        <h2 class="neon-text">TOP 10 SCORES</h2>
+        <ol class="leaderboard-list" id="leaderboardList">
+          <li class="leaderboard-empty">No records found.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="gameScreen" class="screen">
+  <header class="top-bar">
+    <div class="brand-text">
+      <h1 id="gameHeaderTitle">YAMB</h1>
+    </div>
+    <div class="top-bar-actions">
+      <button class="btn btn-ghost" id="backToMenuBtn" type="button">Abort & Menu</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel scoresheet-panel">
+      <div class="panel-inner boards-container" id="boardsContainer">
+        
+        <div class="board-wrapper" id="p1Wrapper">
+          <h3 class="player-name neon-text" id="p1NameLabel">PLAYER 1</h3>
+          <div class="table-scroll">
+            <table class="score-table">
+              <thead>
+                <tr>
+                  <th class="th-label neon-text">Kat</th><th>Dwn</th><th>Up</th><th>Free</th><th>Ann</th><th>1st</th>
+                </tr>
+              </thead>
+              <tbody id="p1ScoreBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="board-wrapper" id="p2Wrapper" style="display: none;">
+          <h3 class="player-name" id="p2NameLabel" style="color: var(--neon-pink);">PLAYER 2</h3>
+          <div class="table-scroll">
+            <table class="score-table">
+              <thead>
+                <tr>
+                  <th class="th-label" style="color: var(--neon-pink);">Kat</th><th>Dwn</th><th>Up</th><th>Free</th><th>Ann</th><th>1st</th>
+                </tr>
+              </thead>
+              <tbody id="p2ScoreBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="panel arena-panel">
+      <div class="panel-inner">
+        <div class="status-line" id="statusLine">Sistem spreman. Započni bacanje.</div>
+
+        <div class="dice-arena">
+          <div class="dice-zone active-zone" id="activeZone">
+            <div class="die" data-index="0" data-value="1"><div class="pips"><span class="dot dot-tl"></span><span class="dot dot-tr"></span><span class="dot dot-ml"></span><span class="dot dot-mr"></span><span class="dot dot-bl"></span><span class="dot dot-br"></span><span class="dot dot-c"></span></div></div>
+            <div class="die" data-index="1" data-value="1"><div class="pips"><span class="dot dot-tl"></span><span class="dot dot-tr"></span><span class="dot dot-ml"></span><span class="dot dot-mr"></span><span class="dot dot-bl"></span><span class="dot dot-br"></span><span class="dot dot-c"></span></div></div>
+            <div class="die" data-index="2" data-value="1"><div class="pips"><span class="dot dot-tl"></span><span class="dot dot-tr"></span><span class="dot dot-ml"></span><span class="dot dot-mr"></span><span class="dot dot-bl"></span><span class="dot dot-br"></span><span class="dot dot-c"></span></div></div>
+            <div class="die" data-index="3" data-value="1"><div class="pips"><span class="dot dot-tl"></span><span class="dot dot-tr"></span><span class="dot dot-ml"></span><span class="dot dot-mr"></span><span class="dot dot-bl"></span><span class="dot dot-br"></span><span class="dot dot-c"></span></div></div>
+            <div class="die" data-index="4" data-value="1"><div class="pips"><span class="dot dot-tl"></span><span class="dot dot-tr"></span><span class="dot dot-ml"></span><span class="dot dot-mr"></span><span class="dot dot-bl"></span><span class="dot dot-br"></span><span class="dot dot-c"></span></div></div>
+            <div class="die" data-index="5" data-value="1"><div class="pips"><span class="dot dot-tl"></span><span class="dot dot-tr"></span><span class="dot dot-ml"></span><span class="dot dot-mr"></span><span class="dot dot-bl"></span><span class="dot dot-br"></span><span class="dot dot-c"></span></div></div>
+          </div>
+          <div class="dice-zone locked-zone" id="lockedZone"></div>
+        </div>
+
+        <div class="throw-counter" id="throwCounter">
+          <span class="throw-pip" data-n="1"></span>
+          <span class="throw-pip" data-n="2"></span>
+          <span class="throw-pip" data-n="3"></span>
+        </div>
+
+        <div class="controls">
+          <button class="btn btn-primary" id="rollBtn" type="button">Roll</button>
+          <button class="btn btn-joker" id="jokerBtn" type="button">
+            Override (Joker)
+            <span class="joker-count" id="jokerCount">3/3</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="gameOverBackdrop">
+  <div class="modal">
+    <h2 id="modalTitle">IGRA ZAVRŠENA</h2>
+    <p class="modal-score-label" id="modalSubTitle">Final Score</p>
+    <p class="modal-score" id="finalScoreValue">0</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="returnToMenuBtn" type="button">Return to Main Menu</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
